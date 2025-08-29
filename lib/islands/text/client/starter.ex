@@ -13,8 +13,7 @@ defmodule Islands.Text.Client.Starter do
   @doc """
   Lets player1 start a game on a remote node.
   """
-  @spec start(Game.name(), Gamer.name(), Gamer.gender(), Keyword.t()) ::
-          no_return
+  @spec start(Game.name(), Gamer.name(), Gamer.gender(), keyword) :: no_return
   def start(game_name, player_name, gender, options \\ [])
       when valid?(game_name, player_name, gender, options) do
     RPC.new_game(Client.engine_node(), game_name, player_name, gender)

@@ -74,8 +74,7 @@ defmodule Islands.Text.Client do
     of the pause between moves in auto mode (should be between 0 and 10,000);
     defaults to `0` milliseconds.
   """
-  @spec start(Game.name(), Player.name(), Player.gender(), Keyword.t()) ::
-          no_return
+  @spec start(Game.name(), Player.name(), Player.gender(), keyword) :: no_return
   defdelegate start(game_name, player1_name, gender, options \\ []), to: Starter
 
   @doc """
@@ -116,8 +115,7 @@ defmodule Islands.Text.Client do
     of the pause between moves in auto mode (should be between 0 and 10,000);
     defaults to `0` milliseconds.
   """
-  @spec join(Game.name(), Player.name(), Player.gender(), Keyword.t()) ::
-          no_return
+  @spec join(Game.name(), Player.name(), Player.gender(), keyword) :: no_return
   defdelegate join(game_name, player2_name, gender, options \\ []), to: Joiner
 
   @doc ~S"""

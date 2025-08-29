@@ -13,8 +13,7 @@ defmodule Islands.Text.Client.Joiner do
   @doc """
   Lets player2 join a game on a remote node.
   """
-  @spec join(Game.name(), Gamer.name(), Gamer.gender(), Keyword.t()) ::
-          no_return
+  @spec join(Game.name(), Gamer.name(), Gamer.gender(), keyword) :: no_return
   def join(game_name, player_name, gender, options \\ [])
       when valid?(game_name, player_name, gender, options) do
     RPC.add_player(Client.engine_node(), game_name, player_name, gender)
