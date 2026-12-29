@@ -77,7 +77,7 @@ defmodule Islands.Text.Client do
   For example:
 
   ```elixir
-  set "ENGINE_NODE=islands_engine@otherhost"
+  set "ENGINE_NODE=islands_engine@other.host.com"
   ```
 
   Both nodes must still use the same naming mode, namely:
