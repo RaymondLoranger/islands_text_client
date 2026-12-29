@@ -37,7 +37,7 @@ defmodule Islands.Text.Client do
 
   Start the engine node:
 
-  ```bash
+  ```elixir
   cd islands_engine
   iex --sname islands_engine -S mix
   :observer.start # optional
@@ -45,7 +45,7 @@ defmodule Islands.Text.Client do
 
   Player1 starts a game from another node:
 
-  ```bash
+  ```elixir
   cd islands_text_client
   set "MIX_ENV=dev" && iex --sname client1 -S mix
   Islands.Text.Client.start("Eden", "Adam", :m)
@@ -55,7 +55,7 @@ defmodule Islands.Text.Client do
 
   Start the engine node:
 
-  ```bash
+  ```elixir
   cd islands_engine
   iex --name islands_engine@rays.supratech.ca -S mix
   :observer.start # optional
@@ -63,7 +63,7 @@ defmodule Islands.Text.Client do
 
   Player1 starts a game from another node:
 
-  ```bash
+  ```elixir
   cd islands_text_client
   set "MIX_ENV=prod" && iex --name client1@rays.supratech.ca -S mix
   Islands.Text.Client.start("Eden", "Adam", :m)
@@ -76,7 +76,7 @@ defmodule Islands.Text.Client do
   Set `ENGINE_NODE` before starting `iex` to override the default host.
   For example:
 
-  ```bash
+  ```elixir
   set "ENGINE_NODE=islands_engine@otherhost"
   ```
 
@@ -133,7 +133,7 @@ defmodule Islands.Text.Client do
 
   Player2 joins a game from another node:
 
-  ```bash
+  ```elixir
   cd islands_text_client
   set "MIX_ENV=dev" && iex --sname client2 -S mix
   Islands.Text.Client.join("Eden", "Eve", :f)
@@ -143,7 +143,7 @@ defmodule Islands.Text.Client do
 
   Player2 joins a game from another node:
 
-  ```bash
+  ```elixir
   cd islands_text_client
   set "MIX_ENV=prod" && iex --name client2@rays.supratech.ca -S mix
   Islands.Text.Client.join("Eden", "Eve", :f)
@@ -156,7 +156,7 @@ defmodule Islands.Text.Client do
   Set `ENGINE_NODE` before starting `iex` to override the default host.
   For example:
 
-  ```bash
+  ```elixir
   set "ENGINE_NODE=islands_engine@other.host.com"
   ```
 
