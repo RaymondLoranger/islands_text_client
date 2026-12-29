@@ -14,11 +14,11 @@ they place on their own boards.
 
 | Island                          | Symbol | Squares |        Shape        |
 | ------------------------------- | :----: | :-----: | :-----------------: |
-| &nbsp;&nbsp;&nbsp;&nbsp;Atoll   |   A    |    5    |   ![atoll][atoll]   |
-| &nbsp;&nbsp;&nbsp;&nbsp;S-Shape |   S    |    4    | ![s-shape][s-shape] |
-| &nbsp;&nbsp;&nbsp;&nbsp;L-Shape |   L    |    4    | ![l-shape][l-shape] |
-| &nbsp;&nbsp;&nbsp;&nbsp;Square  |   Q    |    4    |  ![square][square]  |
-| &nbsp;&nbsp;&nbsp;&nbsp;Dot     |   D    |    1    |     ![dot][dot]     |
+| &nbsp;&nbsp;&nbsp;&nbsp;Atoll   |   a    |    5    |   ![atoll][atoll]   |
+| &nbsp;&nbsp;&nbsp;&nbsp;S-Shape |   s    |    4    | ![s-shape][s-shape] |
+| &nbsp;&nbsp;&nbsp;&nbsp;L-Shape |   l    |    4    | ![l-shape][l-shape] |
+| &nbsp;&nbsp;&nbsp;&nbsp;Square  |   q    |    4    |  ![square][square]  |
+| &nbsp;&nbsp;&nbsp;&nbsp;Dot     |   d    |    1    |     ![dot][dot]     |
 
 The players can move the islands around as much as they like until they say
 that they are set. After that, the islands must stay where they are for the
@@ -117,9 +117,14 @@ Islands.Text.Client.join("Eden", "Eve", :f)
 
 **Remote machine:**
 
-Set `ENGINE_NODE` before starting `iex` to override the default host (e.g.
-`set "ENGINE_NODE=islands_engine@otherhost"`). Both nodes must still use the
-same naming mode, namely:
+Set `ENGINE_NODE` before starting `iex` to override the default host.
+For example:
+
+```bash
+set "ENGINE_NODE=islands_engine@other.host.com"
+```
+
+Both nodes must still use the same naming mode, namely:
 
 - `--sname`
 - `--name`

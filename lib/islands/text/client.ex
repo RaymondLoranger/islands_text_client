@@ -73,9 +73,14 @@ defmodule Islands.Text.Client do
 
   **Remote machine:**
 
-  Set `ENGINE_NODE` before starting `iex` to override the default host (e.g.
-  `set "ENGINE_NODE=islands_engine@otherhost"`). Both nodes must still use the
-  same naming mode, namely:
+  Set `ENGINE_NODE` before starting `iex` to override the default host.
+  For example:
+
+  ```bash
+  set "ENGINE_NODE=islands_engine@otherhost"
+  ```
+
+  Both nodes must still use the same naming mode, namely:
 
   - `--sname`
   - `--name`
@@ -148,9 +153,14 @@ defmodule Islands.Text.Client do
 
   **Remote machine:**
 
-  Set `ENGINE_NODE` before starting `iex` to override the default host (e.g.
-  `set "ENGINE_NODE=islands_engine@otherhost"`). Both nodes must still use the
-  same naming mode, namely:
+  Set `ENGINE_NODE` before starting `iex` to override the default host.
+  For example:
+
+  ```bash
+  set "ENGINE_NODE=islands_engine@other.host.com"
+  ```
+
+  Both nodes must still use the same naming mode, namely:
 
   - `--sname`
   - `--name`
