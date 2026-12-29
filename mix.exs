@@ -4,7 +4,7 @@ defmodule Islands.Text.Client.MixProject do
   def project do
     [
       app: :islands_text_client,
-      version: "0.2.67",
+      version: "0.2.68",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Text Client",
@@ -35,7 +35,7 @@ defmodule Islands.Text.Client.MixProject do
 
   defp package do
     [
-      files: ["lib", "mix.exs", "README*"],
+      files: ["lib", "mix.exs", "README*", "assets"],
       maintainers: ["Raymond Loranger"],
       licenses: ["MIT"],
       links: %{"GitHub" => source_url()}
