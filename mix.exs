@@ -4,7 +4,7 @@ defmodule Islands.Text.Client.MixProject do
   def project do
     [
       app: :islands_text_client,
-      version: "0.2.66",
+      version: "0.2.67",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Text Client",
@@ -12,18 +12,18 @@ defmodule Islands.Text.Client.MixProject do
       description: description(),
       package: package(),
       # aliases: aliases(),
-      deps: deps(),
-      docs: docs()
+      deps: deps()
+      # docs: docs()
     ]
   end
 
-  defp docs do
-    [
-      main: "readme",
-      extras: ["README.md"],
-      assets: %{"assets" => "assets"}
-    ]
-  end
+  # defp docs do
+  #   [
+  #     main: "readme",
+  #     extras: ["README.md"],
+  #     assets: %{"assets" => "assets"}
+  #   ]
+  # end
 
   defp source_url do
     "https://github.com/RaymondLoranger/islands_text_client"

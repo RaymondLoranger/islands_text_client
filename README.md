@@ -127,14 +127,14 @@ same naming mode, namely:
 **Enabling distribution inside `iex`:**
 
 If you launch `iex -S mix` without `--sname` or `--name`, start distribution
-before calling `start/3` or `join/3` using either:
+before calling `start/4` or `join/4` using either:
 
 - `Node.start(:client1, :shortnames)`
 - `Node.start(:"client1@rays.supratech.ca", :longnames)`
 
 ## Notes
 
-Pass `mode: :auto` and `pause:` (in milliseconds) to automate moves:
+Pass `mode: :auto` and `pause: <ms>` (in milliseconds) to automate moves:
 
 ```bash
 cd islands_text_client

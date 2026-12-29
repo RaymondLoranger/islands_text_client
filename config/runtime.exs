@@ -15,9 +15,14 @@ engine_node =
     # 1. Running `mix test`, `iex -S mix`, etc.
     # 2. Later enabling distribution via either:
     #    - `Node.start(:client, :shortnames)`
-    #    - `Node.start(:client, :longnames)`
+    #    - `Node.start(:"client@rays.supratech.ca", :longnames)`
     host =
       if config_env() == :prod do
+        # File `hosts` must map the host IP address to the full host name:
+        # - On Windows     => `C:\Windows\System32\Drivers\etc\hosts`
+        # - On macOS/Linux => `/etc/hosts`
+        # Example entry    => `<ip-address> rays.supratech.ca`
+        #
         # For example => ~c"rays.supratech.ca"
         :net_adm.localhost()
       else
