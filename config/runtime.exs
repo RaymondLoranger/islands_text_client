@@ -2,27 +2,40 @@ import Config
 
 # App `:islands_engine` must run on node `:islands_engine@<hostname>` where
 # `<hostname>` is either the full host name if long names are used, or the first
-# part of the full host name if short names are used.
+# segment of the full host name if short names are used.
 
-{:ok, host_name} = :inet.gethostname()
-
+# `ENGINE_NODE` examples:
+#  1. Long names used  => "islands_engine@rays.supratech.ca"
+#  2. Short names used => "islands_engine@rays"
 engine_node =
-  if config_env() == :prod do
-    # File 'hosts' must map the host IP address to the full host name.
-    # On Windows => C:\Windows\System32\Drivers\etc\hosts:
-    # <n>.<n>.<n>.<n> rays.supratech.ca # FQDN (fully qualified domain name)
+  with nil <- System.get_env("ENGINE_NODE"),
+       :nonode@nohost <- Node.self() do
+    # Distribution not enabled in client?
+    # Then provide a sensible fallback to allow:
+    # 1. Running `mix test`, `iex -S mix`, etc.
+    # 2. Later enabling distribution via either:
+    #    - `Node.start(:client, :shortnames)`
+    #    - `Node.start(:client, :longnames)`
+    host =
+      if config_env() == :prod do
+        # For example => ~c"rays.supratech.ca"
+        :net_adm.localhost()
+      else
+        # For example => ~c"rays"
+        {:ok, name} = :inet.gethostname()
+        name
+      end
 
-    {:ok, {_, _, _, _, _, [{n1, n2, n3, n4} | _]}} =
-      :inet.gethostbyname(host_name, :inet)
-
-    {:ok, {_, full_name, _, _, _, _}} =
-      :inet.gethostbyaddr(~c"#{n1}.#{n2}.#{n3}.#{n4}")
-
-    # long names used => :"islands_engine@rays.supratech.ca"
-    :"islands_engine@#{full_name}"
+    :"islands_engine@#{host}"
   else
-    # short names used => :islands_engine@rays
-    :"islands_engine@#{host_name}"
+    # In case environment variable `ENGINE_NODE` is specified.
+    node when is_binary(node) ->
+      String.to_atom(node)
+
+    # In case this node was started with `--name` or `--sname`.
+    node when is_atom(node) ->
+      [_, host] = node |> Atom.to_string() |> String.split("@")
+      :"islands_engine@#{host}"
   end
 
 config :islands_text_client, engine_node: engine_node

@@ -4,15 +4,24 @@ defmodule Islands.Text.Client.MixProject do
   def project do
     [
       app: :islands_text_client,
-      version: "0.2.65",
-      elixir: "~> 1.11",
+      version: "0.2.66",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Text Client",
       source_url: source_url(),
       description: description(),
       package: package(),
       # aliases: aliases(),
-      deps: deps()
+      deps: deps(),
+      docs: docs()
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      extras: ["README.md"],
+      assets: %{"assets" => "assets"}
     ]
   end
 
@@ -21,9 +30,7 @@ defmodule Islands.Text.Client.MixProject do
   end
 
   defp description do
-    """
-    Text client for the Game of Islands.
-    """
+    "Text client for the Game of Islands."
   end
 
   defp package do
@@ -39,7 +46,6 @@ defmodule Islands.Text.Client.MixProject do
   def application do
     [
       # App `:islands_engine` must run on node `:islands_engine@<hostname>`.
-      included_applications: [:islands_engine],
       extra_applications: [:logger]
     ]
   end
@@ -48,7 +54,7 @@ defmodule Islands.Text.Client.MixProject do
   defp deps do
     [
       {:dialyxir, "~> 1.0", only: :dev, runtime: false},
-      {:ex_doc, "~> 0.22", only: :dev, runtime: false},
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false},
       {:islands_client_player, "~> 0.1"},
       {:islands_client_rpc, "~> 0.1"},
       {:islands_client_state, "~> 0.1"},

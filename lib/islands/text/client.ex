@@ -20,22 +20,32 @@ defmodule Islands.Text.Client do
   Lets player1 start a game on a remote node.
 
   App `:islands_engine` must run on node `:islands_engine@<hostname>` where
-  `<hostname>` is either the full host name if long names are used, or the first
-  part of the full host name if short names are used.
+  `<hostname>` is your full host name for long names or its first segment for
+  short names.
+
+  For example:
+
+  * iex --sname islands_engine -S mix # => node `islands_engine@rays`
+  * iex --name islands_engine@rays.supratech.ca -S mix
+
+  > **Platform note:**
+  > The examples below use Windows `cmd` syntax (`set "VAR=value" && iex ...`).
+  > On macOS or Linux, set environment variables inline (`MIX_ENV=dev iex ...`).
+  > In long-name commands, replace `rays.supratech.ca` with your own host name.
 
   ### Short names
 
-  Start the engine using a short name:
+  Start the engine node:
 
-  ```
+  ```bash
   cd islands_engine
   iex --sname islands_engine -S mix
   :observer.start # optional
   ```
 
-  Player1 starts a game from a different node with a short name:
+  Player1 starts a game from another node:
 
-  ```
+  ```bash
   cd islands_text_client
   set "MIX_ENV=dev" && iex --sname client1 -S mix
   Islands.Text.Client.start("Eden", "Adam", :m)
@@ -43,21 +53,40 @@ defmodule Islands.Text.Client do
 
   ### Long names
 
-  Start the engine using a long name:
+  Start the engine node:
 
-  ```
+  ```bash
   cd islands_engine
   iex --name islands_engine@rays.supratech.ca -S mix
   :observer.start # optional
   ```
 
-  Player1 starts a game from a different node with a long name:
+  Player1 starts a game from another node:
 
-  ```
+  ```bash
   cd islands_text_client
   set "MIX_ENV=prod" && iex --name client1@rays.supratech.ca -S mix
   Islands.Text.Client.start("Eden", "Adam", :m)
   ```
+
+  ### Custom engine host or runtime distribution
+
+  **Remote machine:**
+
+  Set `ENGINE_NODE` before starting `iex` to override the default host (e.g.
+  `set "ENGINE_NODE=islands_engine@otherhost"`). Both nodes must still use the
+  same naming mode, namely:
+
+  - `--sname`
+  - `--name`
+
+  **Enabling distribution inside `iex`:**
+
+  If you launch `iex -S mix` without `--sname` or `--name`, start distribution
+  before calling `start/4` or `join/4` using either:
+
+  - `Node.start(:client1, :shortnames)`
+  - `Node.start(:"client1@rays.supratech.ca", :longnames)`
 
   ## Parameters
 
@@ -70,6 +99,7 @@ defmodule Islands.Text.Client do
 
     - `:mode` - (`:manual` or `:auto`) specifies whether player1 will play
     in manual or auto mode; defaults to `:manual`.
+
     - `:pause` - (nonnegative integer) specifies the duration in milliseconds
     of the pause between moves in auto mode (should be between 0 and 10,000);
     defaults to `0` milliseconds.
@@ -80,11 +110,25 @@ defmodule Islands.Text.Client do
   @doc """
   Lets player2 join a game on a remote node.
 
+  App `:islands_engine` must run on node `:islands_engine@<hostname>` where
+  `<hostname>` is your full host name for long names or its first segment for
+  short names.
+
+  For example:
+
+  * iex --sname islands_engine -S mix # => node `islands_engine@rays`
+  * iex --name islands_engine@rays.supratech.ca -S mix
+
+  > **Platform note:**
+  > The examples below use Windows `cmd` syntax (`set "VAR=value" && iex ...`).
+  > On macOS or Linux, set environment variables inline (`MIX_ENV=dev iex ...`).
+  > In long-name commands, replace `rays.supratech.ca` with your own host name.
+
   ### Short names
 
-  Player2 joins a game from a different node with a short name:
+  Player2 joins a game from another node:
 
-  ```
+  ```bash
   cd islands_text_client
   set "MIX_ENV=dev" && iex --sname client2 -S mix
   Islands.Text.Client.join("Eden", "Eve", :f)
@@ -92,13 +136,32 @@ defmodule Islands.Text.Client do
 
   ### Long names
 
-  Player2 joins a game from a different node with a long name:
+  Player2 joins a game from another node:
 
-  ```
+  ```bash
   cd islands_text_client
-  set "MIX_ENV=prod" iex --name client2@rays.supratech.ca -S mix
+  set "MIX_ENV=prod" && iex --name client2@rays.supratech.ca -S mix
   Islands.Text.Client.join("Eden", "Eve", :f)
   ```
+
+  ### Custom engine host or runtime distribution
+
+  **Remote machine:**
+
+  Set `ENGINE_NODE` before starting `iex` to override the default host (e.g.
+  `set "ENGINE_NODE=islands_engine@otherhost"`). Both nodes must still use the
+  same naming mode, namely:
+
+  - `--sname`
+  - `--name`
+
+  **Enabling distribution inside `iex`:**
+
+  If you launch `iex -S mix` without `--sname` or `--name`, start distribution
+  before calling `start/4` or `join/4` using either:
+
+  - `Node.start(:client2, :shortnames)`
+  - `Node.start(:"client2@rays.supratech.ca", :longnames)`
 
   ## Parameters
 
@@ -111,6 +174,7 @@ defmodule Islands.Text.Client do
 
     - `:mode` - (`:manual` or `:auto`) specifies whether player2 will play
     in manual or auto mode; defaults to `:manual`.
+
     - `:pause` - (nonnegative integer) specifies the duration in milliseconds
     of the pause between moves in auto mode (should be between 0 and 10,000);
     defaults to `0` milliseconds.

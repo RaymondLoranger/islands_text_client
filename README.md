@@ -37,49 +37,51 @@ The first player to forest all of her opponent’s islands is the winner.
 
 ## Usage
 
-To play the _Game of Islands_, clone `islands_engine` and compile it:
+To play the _Game of Islands_, clone and compile both repositories:
 
-```
+```bash
 git clone https://github.com/RaymondLoranger/islands_engine
 cd islands_engine
-mix deps.get
-mix compile
+mix deps.get && mix compile
 ```
 
-Then, clone `islands_text_client` and compile it:
-
-```
+```bash
 git clone https://github.com/RaymondLoranger/islands_text_client
 cd islands_text_client
-mix deps.get
-mix compile
+mix deps.get && mix compile
 ```
 
-App `:islands_engine` must run on node `:islands_engine@<hostname>` where
-`<hostname>` is either the full host name if long names are used, or the first
-part of the full host name if short names are used.
+App `:islands_engine` must run on node `:islands_engine@<hostname>`, where
+`<hostname>` is your full host name for long names or its first segment for
+short names.
+
+> **Platform note:**
+> The examples below use Windows `cmd` syntax (`set "VAR=value" && iex ...`).
+> On macOS or Linux, set environment variables inline (`MIX_ENV=dev iex ...`).
+> In long-name commands, replace `rays.supratech.ca` with your own host name.
+
 
 ### Short names
 
-Start the engine using a short name:
+Start the engine node:
 
-```
+```bash
 cd islands_engine
 iex --sname islands_engine -S mix
 :observer.start # optional
 ```
 
-Player1 starts a game from a different node with a short name:
+Player1 starts a game from another node:
 
-```
+```bash
 cd islands_text_client
 set "MIX_ENV=dev" && iex --sname client1 -S mix
 Islands.Text.Client.start("Eden", "Adam", :m)
 ```
 
-Player2 joins a game from yet another node with a short name:
+Player2 joins from a third node:
 
-```
+```bash
 cd islands_text_client
 set "MIX_ENV=dev" && iex --sname client2 -S mix
 Islands.Text.Client.join("Eden", "Eve", :f)
@@ -87,57 +89,67 @@ Islands.Text.Client.join("Eden", "Eve", :f)
 
 ### Long names
 
-Start the engine using a long name:
+Start the engine node:
 
-```
+```bash
 cd islands_engine
 iex --name islands_engine@rays.supratech.ca -S mix
 :observer.start # optional
 ```
 
-Player1 starts a game from a different node with a long name:
+Player1 starts a game from another node:
 
-```
+```bash
 cd islands_text_client
 set "MIX_ENV=prod" && iex --name client1@rays.supratech.ca -S mix
 Islands.Text.Client.start("Eden", "Adam", :m)
 ```
 
-Player2 joins a game from yet another node with a long name:
+Player2 joins from a third node:
 
-```
+```bash
 cd islands_text_client
 set "MIX_ENV=prod" && iex --name client2@rays.supratech.ca -S mix
 Islands.Text.Client.join("Eden", "Eve", :f)
 ```
 
+### Custom engine host or runtime distribution
+
+**Remote machine:**
+
+Set `ENGINE_NODE` before starting `iex` to override the default host (e.g.
+`set "ENGINE_NODE=islands_engine@otherhost"`). Both nodes must still use the
+same naming mode, namely:
+
+- `--sname`
+- `--name`
+
+**Enabling distribution inside `iex`:**
+
+If you launch `iex -S mix` without `--sname` or `--name`, start distribution
+before calling `start/3` or `join/3` using either:
+
+- `Node.start(:client1, :shortnames)`
+- `Node.start(:"client1@rays.supratech.ca", :longnames)`
+
 ## Notes
 
-When starting a game, a player can specify "auto mode" with a pause duration
-(in milliseconds) between moves:
+Pass `mode: :auto` and `pause:` (in milliseconds) to automate moves:
 
-Example:
-
-```
+```bash
 cd islands_text_client
 iex --sname client1 -S mix
 Islands.Text.Client.start("Eden", "Adam", :m, mode: :auto, pause: 5000)
 ```
 
-Likewise when joining a game, a player can specify "auto mode" with a pause
-duration (in milliseconds) between moves:
-
-Example:
-
-```
+```bash
 cd islands_text_client
 iex --sname client2 -S mix
 Islands.Text.Client.join("Eden", "Eve", :f, mode: :auto, pause: 3000)
 ```
 
-The default mode is `:manual` and the default pause is `0` milliseconds.
-
-Any combination of modes is possible for the two players.
+The defaults are `mode: :manual` and `pause: 0` milliseconds.
+Players may mix manual and auto modes freely.
 
 ## Video
 
